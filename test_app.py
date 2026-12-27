@@ -27,3 +27,13 @@ class Discovery(unittest.TestCase):
     def test_domain(self):
         with self.assertRaises(ValueError):
             discover("https://example.org", [])
+
+
+class AdditionalCoverage(unittest.TestCase):
+    def test_locale(self):
+        page = '<a href="/pt-BR/support?private=1">help</a>'
+        self.assertEqual(discover("example.org", [page])[0]["value"], "/pt-BR/support")
+        self.assertFalse(discover("example.org", [page], ["/pt-br/support"]))
+
+    def test_other_host(self):
+        self.assertFalse(discover("example.org", ['<a href="//elsewhere.org/en/contact">']))

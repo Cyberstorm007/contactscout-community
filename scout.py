@@ -33,7 +33,7 @@ class Page(HTMLParser):
             url = urlsplit(urljoin(f"https://{self.domain}/", href))
             if (url.scheme in ("http", "https") and not url.username and
                     url.hostname in (self.domain, "www." + self.domain) and
-                    re.fullmatch(r"/(?:contact(?:-us)?|support|about|partnerships)/?", url.path, re.I)):
+                    re.fullmatch(r"/(?:[a-z]{2}(?:-[a-z]{2})?/)?(?:contact(?:-us)?|support|about|partnerships)/?", url.path, re.I)):
                 self.links.add(url.path)
         except ValueError:
             return
@@ -61,7 +61,7 @@ def discover(domain, pages, excluded=()):
         page.feed(html)
         page.close()
         for value in page.emails | page.links:
-            if value not in denied and domain not in denied:
+            if value.lower() not in denied and domain not in denied:
                 records.setdefault(value, []).append(i)
     return [{"type": "path" if key.startswith("/") else "role_email",
              "value": key, "sources": records[key]} for key in sorted(records)]
@@ -72,10 +72,15 @@ if __name__ == "__main__":
     cli.add_argument("domain")
     cli.add_argument("files", nargs="+", type=Path)
     cli.add_argument("--exclude", type=Path)
+    cli.add_argument("--counts-only", action="store_true")
     args = cli.parse_args()
     try:
         deny = args.exclude.read_text(encoding="utf-8").splitlines() if args.exclude else []
         pages = (path.read_text(encoding="utf-8") for path in args.files)
-        print(json.dumps(discover(args.domain, pages, deny), indent=2))
+        result = discover(args.domain, pages, deny)
+        if args.counts_only:
+            result = {kind: sum(row["type"] == kind for row in result)
+                      for kind in ("role_email", "path")}
+        print(json.dumps(result, indent=2))
     except (ValueError, OSError) as error:
         cli.error(str(error))

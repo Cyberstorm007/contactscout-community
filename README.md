@@ -34,3 +34,8 @@ The optional exclusion file takes one address, path or whole domain per line. Ke
 ## Development
 
 Extend contact path matching to localized pages with a fixture that rejects off-domain redirects. Read [CONTRIBUTING.md](CONTRIBUTING.md) before opening a pull request. Released under the [MIT license](LICENSE).
+
+
+## Localized pages and summary reports
+
+The scanner also recognizes a single two-letter locale or language-region prefix such as /en/contact and /pt-BR/support. Paths retain their original case in output. Suppression matches regardless of case. Use `python3 scout.py example.org example.html --counts-only` for totals without addresses or paths.
