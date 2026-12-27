@@ -1,0 +1,23 @@
+[
+  {
+    "type": "path",
+    "value": "/contact",
+    "sources": [
+      1
+    ]
+  },
+  {
+    "type": "role_email",
+    "value": "hello@example.org",
+    "sources": [
+      1
+    ]
+  },
+  {
+    "type": "role_email",
+    "value": "sales@example.org",
+    "sources": [
+      1
+    ]
+  }
+]
