@@ -33,7 +33,7 @@ The optional exclusion file takes one address, path or whole domain per line. Ke
 
 ## Development
 
-Extend contact path matching to localized pages with a fixture that rejects off-domain redirects. Read [CONTRIBUTING.md](CONTRIBUTING.md) before opening a pull request. Released under the [MIT license](LICENSE).
+Add tests for pages with malformed links and mixed character encodings. Read [CONTRIBUTING.md](CONTRIBUTING.md) before opening a pull request. Released under the [MIT license](LICENSE).
 
 
 ## Localized pages and summary reports
